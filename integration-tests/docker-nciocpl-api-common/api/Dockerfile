@@ -1,12 +1,13 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404 AS build-env
+COPY ./global.json /app/global.json
 COPY ./src /app/src
 COPY ./test /app/test
 COPY ./nci.ocpl.api.common.sln /app/app.sln
 WORKDIR /app
-RUN dotnet publish -c Release -o /app/out
+RUN dotnet publish test/integration-test-harness/integration-test-harness.csproj -c Release -o /app/out
 
 # Build runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build-env /app/out .
 COPY ./integration-tests/docker-nciocpl-api-common/api/build/appsettings.inttest.json .

@@ -4,11 +4,11 @@ This project builds NuGet packages used across NCIOCPL's web apis.  A sample pro
 
 ## Tech Stack
 
-- **Runtime:** .NET 8 (global.json)
-- **Database:** Elasticsearch 8.19.12
+- **Runtime:** .NET 10 (minimum SDK 10.0.404 in global.json)
+- **Database:** Elasticsearch 8.19.24
 - **Serialization:** System.Text.Json
 - **DI:** Microsoft.Extensions.DependencyInjection
-- **Testing:** Xunit (2.x), Moq (4.16), Microsoft.NET.Test.Sdk (16.10)
+- **Testing:** xUnit v3 (4.0.4, VSTest), Moq (4.21.0), Microsoft.NET.Test.Sdk (18.13.0)
 
 ## Build and Test
 

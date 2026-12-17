@@ -9,11 +9,10 @@ namespace NCI.OCPL.Api.Common.Testing
   public partial class ElasticToolsTest
   {
     /// <summary>
-    /// Test that various simulated Elasticsearch status codes result in the response being
-    /// flagged as expected.
+    /// Verify that simulated Elasticsearch status codes are preserved and classified by HTTP success.
     /// </summary>
     /// <param name="returnCode">The simulated response status code.</param>
-    /// <param name="expectedValid">Is the simulated response expected to be valid?</param>
+    /// <param name="expectedSuccess">Whether the simulated response status is successful.</param>
     [Theory]
     [InlineData(200, true)]
     [InlineData(204, true)]
@@ -21,7 +20,7 @@ namespace NCI.OCPL.Api.Common.Testing
     [InlineData(403, false)]
     [InlineData(404, false)]
     [InlineData(408, false)]
-    async public Task GetErrorElasticClient_InvalidResponse(int returnCode, bool expectedValid)
+    public async Task GetErrorElasticClient_ReturnsConfiguredStatusCode(int returnCode, bool expectedSuccess)
     {
       ElasticsearchClient client = ElasticTools.GetErrorElasticClient(returnCode);
       SearchRequest request = new SearchRequest("someIndex")
@@ -29,9 +28,10 @@ namespace NCI.OCPL.Api.Common.Testing
         Query = new TermQuery { Field = "someField", Value = "someValue" }
       };
 
-      SearchResponse<TestType> response = await client.SearchAsync<TestType>(request);
+      SearchResponse<TestType> response = await client.SearchAsync<TestType>(request, TestContext.Current.CancellationToken);
 
-      Assert.Equal(expectedValid, response.IsValidResponse);
+      Assert.Equal(returnCode, response.ApiCallDetails.HttpStatusCode);
+      Assert.Equal(expectedSuccess, response.ApiCallDetails.HasSuccessfulStatusCode);
     }
   }
 }

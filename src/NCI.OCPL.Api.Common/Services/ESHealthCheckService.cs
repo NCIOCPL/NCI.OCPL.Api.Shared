@@ -51,7 +51,8 @@ namespace NCI.OCPL.Api.Common
       {
         HealthResponse response = await _elasticClient.Cluster.HealthAsync(new HealthRequest(_aliasName));
 
-        if (!response.IsValidResponse)
+        // A 404 is a valid client response, but a missing index is unhealthy.
+        if (!response.IsValidResponse || !response.ApiCallDetails.HasSuccessfulStatusCode)
         {
           _logger.LogError($"Error checking ElasticSearch health for {_aliasName}.");
           _logger.LogError($"Returned debug info: {response.DebugInformation}.");

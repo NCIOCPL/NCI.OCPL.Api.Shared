@@ -6,7 +6,7 @@ Common code for the CancerGov APIs.
 
 In order to consume these packages, you must configure the .Net SDK to retrieve NuGet packages from GitHub.
 
-**NOTE:** These packages are presently built-on [version 3.1 of the .Net Core SDK](https://dotnet.microsoft.com/download/dotnet/3.1). This is subject to change.
+These packages target .NET 10 and require the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), version 10.0.404 or later. The SDK version policy is defined in [global.json](global.json).
 
 1. On GitHub, create a [Personal Access Token](https://github.com/settings/tokens/) with a descriptive name such as "Retrieve NuGet Packages."
 2. Assign the token the `packages:read` scope and save it.
